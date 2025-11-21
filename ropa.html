@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/ropa.css">
+    <title>Proyectofinal</title>
+</head>
+<body>
+
+    
+
+<!--Conexión con el Botón (Manejo del Click). Conectar la funcion al evento click de tu boton "Agregar al Carrito" en el HTML.-->
+
+ <button onclick="manejarClick(1)">Agregar Camiseta al Carrito</button>
+ <button onclick="manejarClick(2)">Agregar Pantalón al Carrito</button>
+ <button onclick="vaciarCarrito()" class="btn-peligro">Vaciar Carrito</button>
+
+<!--crear una función en js para generar la tabla del carrito y luego inyectarla en tu HTML. Función mostrarCarritoEnHTML. Esta función toma el estado actual de tu array carrito, genera las filas de una tabla y actualiza el elemento HTML donde se mostrará. Asegúrate de tener un contenedor (por ejemplo, un div o un tbody de una tabla) en tu HTML donde se renderizará el contenido del carrito.-->
+
+<section>
+  <h2>Detalle del Carrito</h2>
+  <table id="tabla-carrito">
+    <thead>
+      <tr>
+        <th>Producto</th>
+        <th>Precio Unitario</th>
+        <th>Cantidad</th>
+        <th>Subtotal</th>
+      </tr>
+    </thead>
+    <tbody id="cuerpo-tabla-carrito">
+      </tbody>
+  </table>
+  <p id="total-carrito">Total: $0.00</p>
+</section>
+
+<!--Estructura HTML del Checkout-->
+
+<section id="checkout-form">
+  <h3>Información de Envío y Pago</h3>
+  
+  <form id="formulario-compra">
+    <fieldset>
+      <legend>Dirección de Envío</legend>
+      <label for="nombre">Nombre Completo:</label>
+      <input type="text" id="nombre" name="nombre" required>
+
+      <label for="direccion">Dirección:</label>
+      <input type="text" id="direccion" name="direccion" required>
+
+      <label for="email">Correo Electrónico:</label>
+      <input type="email" id="email" name="email" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Datos de Pago</legend>
+      <label for="tarjeta">Número de Tarjeta:</label>
+      <input type="text" id="tarjeta" name="tarjeta" required maxlength="16">
+      
+      <p class="nota-total">Total a Pagar: <strong id="total-final">$0.00</strong></p>
+    </fieldset>
+
+    <button type="submit" id="btn-finalizar-compra" disabled>Finalizar Compra</button>
+  </form>
+</section>
+
+
+
+
+    <script src="./js/ropa.js"></script>
+</body>
+</html>
