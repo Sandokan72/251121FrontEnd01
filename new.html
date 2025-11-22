@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./css/new.css">
+    <title>Proyecto Final para curso de FRONT END</title>
+</head>
+
+<body>
+
+  <!--ALERTA DE BIENVENIDA-->
+
+  <section>
+    <div id="boxf22"></div>
+  </section>
+
+  <!--ENCABEZADO-->
+
+  <header>
+    <div class="marca">
+      <img src=./img/pienso.jpg>
+    </div>
+    <h1>Tienda Online</h1>
+  </header>
+
+  <!--CUERPO CON PRODUCTOS-->
+
+  <section id="productos-container">
+    <div class="card">
+      <img src=./img/pic1.png alt="Arthur Rimbaud - Una temporada en el infierno">
+      <h3>Arthur Rimbaud - Una temporada en el infierno</h3>
+      <p>Precio: $1000</p>
+      <button onclick="manejarClick(1)">Agregar al carrito</button>
+    </div>
+                
+    <div class="card">
+      <img src=./img/pic2.png alt="Arthur Rimbaud - El barco ebrio">
+      <h3>Arthur Rimbaud - El barco ebrio</h3>
+      <p>Precio: $2000</p>
+      <button onclick="manejarClick(2)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+      <img src=./img/pic3.png alt="Marco Aurelio - Meditaciones">
+      <h3>Marco Aurelio - Meditaciones</h3>
+      <p>Precio: $3000</p>
+      <button onclick="manejarClick(3)">Agregar al carrito</button>
+    </div>
+                
+    <div class="card">
+      <img src=./img/pic4.png alt="Arthur Rimbaud - Iluminaciones">
+      <h3>Arthur Rimbaud - Iluminaciones</h3>
+      <p>Precio: $4000</p>
+      <button onclick="manejarClick(4)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+      <img src=./img/pic5.png alt="William Shakespeare - Otelo">
+      <h3>William Shakespeare - Otelo</h3>
+      <p>Precio: $5000</p>
+      <button onclick="manejarClick(5)">Agregar al carrito</button>
+    </div>
+                
+    <div class="card">
+      <img src=./img/pic6.png alt="Franz Kafka - La metamorfosis">
+      <h3>Franz Kafka - La metamorfosis</h3>
+      <p>Precio: $6000</p>
+      <button onclick="manejarClick(6)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+      <img src=./img/pic7.png alt="Miguel de Cervantes - Don quijote de la Mancha">
+      <h3>Miguel de Cervantes - Don quijote de la Mancha</h3>
+      <p>Precio: $7000</p>
+      <button onclick="manejarClick(7)">Agregar al carrito</button>
+    </div>
+                
+    <div class="card">
+      <img src=./img/pic8.png alt="Emilio Salgari - Sandokan">
+      <h3>Emilio Salgari - Sandokan</h3>
+      <p>Precio: $8000</p>
+      <button onclick="manejarClick(8)">Agregar al carrito</button>
+    </div>
+
+    <div class="card">
+      <img src=./img/pic9.png alt="Aldous Huxley - Un mundo feliz">
+      <h3>Aldous Huxley - Un mundo feliz</h3>
+      <p>Precio: $9000</p>
+      <button onclick="manejarClick(9)">Agregar al carrito</button>
+    </div>
+                
+    <div class="card">
+      <img src=./img/pic10.png alt="Moliere - El burgues gentilhombre">
+      <h3>Moliere - El burgues gentilhombre</h3>
+      <p>Precio: $10000</p>
+      <button onclick="manejarClick(10)">Agregar al carrito</button>
+    </div>
+
+  </section>
+
+  <!--Funcion en js para generar la tabla del carrito e inyectarla en el HTML. Funcion mostrarCarritoEnHTML. Esta funcion toma el estado actual del array carrito, genera las filas de una tabla y actualiza el elemento HTML donde se muestra.-->
+
+  <section>
+    <h2>Detalle del Carrito</h2>
+    <table id="tabla-carrito">
+      <thead>
+        <tr>
+          <th>Producto</th>
+          <th>Precio Unitario</th>
+          <th>Cantidad</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody id="cuerpo-tabla-carrito">
+      </tbody>
+    </table>
+
+    <!--Boton (Manejo del Click) que conecta la funcion al evento click del boton "Agregar al Carrito" en el HTML.-->
+
+    <div class="cierre">
+      <button onclick="vaciarCarrito()" class="btn-peligro">Vaciar Carrito</button>
+      <p id="total-carrito">Total: $0.00</p>
+    </div> 
+    
+  </section>
+
+  <!--Estructura HTML del Checkout-->
+
+  <section id="checkout-form">
+    <h3>Información de Envío y Pago</h3>
+  
+    <form id="formulario-compra">
+      <fieldset>
+        <legend>Dirección de Envío</legend>
+        <label for="nombre">Nombre Completo:</label>
+        <input type="text" id="nombre" name="nombre" required>
+        <label for="direccion">Dirección:</label>
+        <input type="text" id="direccion" name="direccion" required>
+        <label for="email">Correo Electrónico:</label>
+        <input type="email" id="email" name="email" required>
+      </fieldset>
+
+      <fieldset>
+        <legend>Datos de Pago</legend>
+        <label for="tarjeta">Número de Tarjeta:</label>
+        <input type="text" id="tarjeta" name="tarjeta" required maxlength="16">
+        <p class="nota-total">Total a Pagar: <strong id="total-final">$0.00</strong></p>
+      </fieldset>
+
+      <button type="submit" id="btn-finalizar-compra" disabled>Finalizar Compra</button>
+    </form>
+  </section>
+
+  <!--SECCION JAVASCRIPT-->
+
+  <script type="text/javascript" src="./js/js1.js"></script>
+  <script src="./js/new.js"></script>
+</body>
+</html>
